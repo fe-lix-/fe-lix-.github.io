@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import { getProjects } from '../lib/content';
+import { render } from 'astro:content';
+const projects = await getProjects();
+const rendered = await Promise.all(projects.map(async (p) => ({ p, Content: (await render(p)).Content })));
+---
+<Base title="Work" description="Projects and experiments by Félix Delval." mdPath="/work.md">
+  <h1>Work</h1>
+  <p class="lede">Things I've built, from tools to experiments.</p>
+  <ul class="list">
+    {rendered.map(({ p, Content }) => (
+      <li>
+        <h3>{p.data.url ? <a href={p.data.url}>{p.data.title}</a> : p.data.title}</h3>
+        <span class="meta">{p.data.year}{p.data.stack.length ? ` · ${p.data.stack.join(', ')}` : ''}{p.data.repo ? ' · ' : ''}{p.data.repo && <a href={p.data.repo}>source</a>}</span>
+        <div class="prose"><Content /></div>
+      </li>
+    ))}
+  </ul>
+</Base>

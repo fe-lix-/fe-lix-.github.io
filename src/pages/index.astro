@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+import { getPosts, getProjects, fmtDate } from '../lib/content';
+import { SITE } from '../data/site';
+const posts = (await getPosts()).slice(0, 3);
+const projects = (await getProjects()).slice(0, 3);
+---
+<Base>
+  <h1>Hi, I'm Félix.</h1>
+  <p class="lede">{SITE.jobTitle} in {SITE.location}. I build for the web and write about testing, domain-driven design and the craft of software.</p>
+  <p>This site is my blog, a showcase of things I've made, and my CV. It is plain, fast HTML, and every page also exists as Markdown for the <a href="/agents/">agents</a> reading on your behalf.</p>
+
+  <h2>Latest writing</h2>
+  <ul class="list">
+    {posts.map((p) => (
+      <li>
+        <h3><a href={`/blog/${p.id}/`}>{p.data.title}</a></h3>
+        <span class="meta"><time datetime={fmtDate(p.data.pubDate)}>{fmtDate(p.data.pubDate)}</time></span>
+        <p>{p.data.description}</p>
+      </li>
+    ))}
+  </ul>
+  <p><a href="/blog/">All posts →</a></p>
+
+  <h2>Selected work</h2>
+  <ul class="list">
+    {projects.map((p) => (
+      <li>
+        <h3><a href={p.data.url ?? p.data.repo ?? '/work/'}>{p.data.title}</a></h3>
+        <span class="meta">{p.data.year}</span>
+        <p>{p.data.description}</p>
+      </li>
+    ))}
+  </ul>
+  <p><a href="/work/">All work →</a> · <a href="/cv/">CV →</a></p>
+</Base>

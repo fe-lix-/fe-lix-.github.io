@@ -1,0 +1,33 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { SITE } from '../../data/site';
+import { fmtDate } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', (p) => !p.data.draft);
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+const { post } = Astro.props;
+const { Content } = await render(post);
+const d = post.data;
+const jsonLd = {
+  '@type': 'BlogPosting',
+  headline: d.title,
+  description: d.description,
+  datePublished: d.pubDate.toISOString(),
+  dateModified: (d.updatedDate ?? d.pubDate).toISOString(),
+  keywords: d.tags,
+  author: { '@id': `${SITE.url}/#me` },
+  mainEntityOfPage: `${SITE.url}/blog/${post.id}/`,
+  inLanguage: 'en',
+};
+---
+<Base title={d.title} description={d.description} type="article" published={d.pubDate} updated={d.updatedDate} mdPath={`/blog/${post.id}.md`} jsonLd={jsonLd}>
+  <article>
+    <h1>{d.title}</h1>
+    <p class="meta"><time datetime={fmtDate(d.pubDate)}>{fmtDate(d.pubDate)}</time> · <a href={`/blog/${post.id}.md`}>Markdown</a></p>
+    <div class="prose"><Content /></div>
+    {d.tags.length > 0 && <ul class="tags" aria-label="Tags">{d.tags.map((t) => <li>{t}</li>)}</ul>}
+  </article>
+</Base>

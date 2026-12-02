@@ -1,0 +1,49 @@
+:root {
+  color-scheme: light dark;
+  --bg: #fbfbf9; --fg: #16181d; --muted: #5b6270; --line: #e4e4de; --accent: #0b5fff; --card: #fff;
+  --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #0e1014; --fg: #e8eaee; --muted: #9aa3b2; --line: #232831; --accent: #6ea0ff; --card: #14171d; }
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { font-family: var(--sans); background: var(--bg); color: var(--fg); line-height: 1.65; -webkit-text-size-adjust: 100%; }
+body { margin: 0; min-height: 100dvh; display: flex; flex-direction: column; }
+.wrap { width: min(100% - 2rem, 44rem); margin-inline: auto; }
+a { color: var(--accent); text-underline-offset: .2em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+.skip { position: absolute; left: -999px; } .skip:focus { left: 1rem; top: 1rem; background: var(--bg); padding: .5rem; z-index: 9; }
+header.site { padding-block: 1.5rem; border-bottom: 1px solid var(--line); }
+header.site .wrap { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; align-items: baseline; justify-content: space-between; }
+.brand { font-weight: 700; color: var(--fg); text-decoration: none; letter-spacing: -.01em; }
+nav ul { display: flex; gap: 1.25rem; list-style: none; margin: 0; padding: 0; font-size: .95rem; }
+nav a { color: var(--muted); text-decoration: none; padding-block: .25rem; border-bottom: 2px solid transparent; }
+nav a:hover, nav a[aria-current] { color: var(--fg); border-bottom-color: var(--accent); }
+main { flex: 1; padding-block: 3rem; }
+footer.site { border-top: 1px solid var(--line); padding-block: 2rem; color: var(--muted); font-size: .9rem; }
+footer.site ul { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; list-style: none; padding: 0; margin: 0 0 .5rem; }
+h1, h2, h3 { line-height: 1.2; letter-spacing: -.02em; }
+h1 { font-size: clamp(1.9rem, 5vw, 2.6rem); margin: 0 0 .5rem; }
+h2 { font-size: 1.35rem; margin: 2.5rem 0 .75rem; }
+.lede { font-size: 1.2rem; color: var(--muted); margin: 0 0 1.5rem; }
+.meta { font-family: var(--mono); font-size: .8rem; color: var(--muted); }
+.tags { display: flex; flex-wrap: wrap; gap: .4rem; list-style: none; padding: 0; margin: .5rem 0 0; }
+.tags li { font-family: var(--mono); font-size: .75rem; border: 1px solid var(--line); border-radius: 99px; padding: .05rem .6rem; color: var(--muted); }
+.list { list-style: none; padding: 0; margin: 0; }
+.list > li { padding-block: 1rem; border-top: 1px solid var(--line); }
+.list > li:last-child { border-bottom: 1px solid var(--line); }
+.list h3 { margin: 0 0 .25rem; font-size: 1.1rem; }
+.list h3 a { color: var(--fg); text-decoration: none; } .list h3 a:hover { color: var(--accent); }
+.list p { margin: .25rem 0 0; color: var(--muted); }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: .75rem; padding: 1.25rem; }
+.prose { overflow-wrap: break-word; } .prose img { max-width: 100%; height: auto; border-radius: .5rem; }
+.prose pre { overflow-x: auto; padding: 1rem; border-radius: .5rem; border: 1px solid var(--line); font-size: .85rem; line-height: 1.5; }
+.prose :not(pre) > code { font-family: var(--mono); font-size: .88em; background: var(--card); border: 1px solid var(--line); border-radius: .25rem; padding: .05em .35em; }
+.prose blockquote { margin-inline: 0; padding-left: 1rem; border-left: 3px solid var(--accent); color: var(--muted); }
+.shiki, .shiki span { color: var(--shiki-light); background-color: var(--shiki-light-bg); }
+@media (prefers-color-scheme: dark) { .shiki, .shiki span { color: var(--shiki-dark) !important; background-color: var(--shiki-dark-bg) !important; } }
+.job { margin-bottom: 1.5rem; } .job h3 { margin: 0; font-size: 1.05rem; } .job ul { margin: .5rem 0 0; padding-left: 1.2rem; }
+dl.kv { display: grid; grid-template-columns: max-content 1fr; gap: .4rem 1.25rem; } dl.kv dt { font-family: var(--mono); font-size: .85rem; color: var(--muted); } dl.kv dd { margin: 0; }
+@media print { header.site, footer.site, .noprint { display: none; } html { background: #fff; color: #000; } }

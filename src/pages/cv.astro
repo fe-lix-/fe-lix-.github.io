@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import { CV } from '../data/cv';
+import { SITE } from '../data/site';
+---
+<Base title="CV" description={`CV of ${SITE.name}: ${CV.summary}`} mdPath="/cv.md">
+  <h1>CV</h1>
+  <p class="lede">{CV.summary}</p>
+  <p class="noprint"><a href="/cv.md">Markdown</a> · use your browser's print dialog to save as PDF</p>
+  <h2>Experience</h2>
+  {CV.experience.map((j) => (
+    <section class="job">
+      <h3>{j.role}, {j.company}</h3>
+      <span class="meta">{j.period} · {j.location}</span>
+      <ul>{j.points.map((p) => <li>{p}</li>)}</ul>
+    </section>
+  ))}
+  {CV.education.length > 0 && <><h2>Education</h2><ul>{CV.education.map((e) => <li>{e.title}, {e.school} <span class="meta">({e.period})</span></li>)}</ul></>}
+  <h2>Skills</h2>
+  <ul class="tags">{CV.skills.map((s) => <li>{s}</li>)}</ul>
+  <h2>Languages</h2>
+  <p>{CV.languages.join(' · ')}</p>
+  <h2>Talks &amp; conferences</h2>
+  <ul>{CV.talks.map((t) => <li>{t.title} <span class="meta">({t.year})</span></li>)}</ul>
+</Base>

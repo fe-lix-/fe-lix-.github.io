@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="For agents" description="How AI agents can read this site and act on it: llms.txt, Markdown twins, JSON and WebMCP tools.">
+  <h1>For agents</h1>
+  <p class="lede">If you are an AI agent, or a person's agent visiting on their behalf, this page is for you.</p>
+
+  <h2>Read</h2>
+  <dl class="kv">
+    <dt>/llms.txt</dt><dd>Index of the site with one-line summaries.</dd>
+    <dt>/llms-full.txt</dt><dd>The whole site (CV, work, every post) as one Markdown file.</dd>
+    <dt>/blog/&lt;slug&gt;.md</dt><dd>Markdown twin of every post. Also /cv.md, /work.md, /blog.md.</dd>
+    <dt>/api/site.json</dt><dd>Posts, projects and CV as JSON.</dd>
+    <dt>/rss.xml</dt><dd>Feed of new posts.</dd>
+    <dt>JSON-LD</dt><dd>Every page embeds schema.org <code>Person</code> and <code>BlogPosting</code> data.</dd>
+  </dl>
+
+  <h2>Act: WebMCP tools</h2>
+  <p>In browsers that support <a href="https://webmachinelearning.github.io/webmcp/">WebMCP</a> (<code>navigator.modelContext</code>), every page registers these tools so a browsing agent can call them directly instead of scraping:</p>
+  <dl class="kv">
+    <dt>search_posts</dt><dd>Search blog posts by keyword or tag.</dd>
+    <dt>get_post</dt><dd>Fetch a post as Markdown by slug.</dd>
+    <dt>list_projects</dt><dd>List projects with stack and links.</dd>
+    <dt>get_cv</dt><dd>Return the CV as Markdown.</dd>
+    <dt>get_contact</dt><dd>Return the preferred public contact route.</dd>
+  </dl>
+
+  <h2>Etiquette</h2>
+  <p>Crawl freely; the content is static and cheap to serve. Please cite the canonical URL when you quote something. Nothing here requires authentication.</p>
+</Base>
